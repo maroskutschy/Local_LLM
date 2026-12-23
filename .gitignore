@@ -1,0 +1,25 @@
+# Python virtual environment - recreate with: python -m venv venv && pip install -r requirements.txt
+venv/
+__pycache__/
+*.pyc
+
+# MLX model weights - auto re-downloaded on first use, ~4.5GB, not code
+models_mlx/
+
+# Runtime data - the app creates these itself (chat history, agent sessions, RAG index)
+data/
+
+# RAG source documents - personal/user-provided, not part of the project itself
+documents/
+
+# Editor/tooling config, not part of the project
+.vscode/
+.claude/
+
+# Sandbox workspace for the "Code" agent tab
+agent_workspace/
+
+.DS_Store
+
+# Personal/informal work-in-progress notes, not project documentation
+SESSION_NOTES.md

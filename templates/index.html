@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Local LLM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div id="sidebar-chat" class="sidebar-section active">
+                <button id="new-conversation">+ New conversation</button>
+                <div id="conversation-list" class="conversation-list"></div>
+            </div>
+
+            <div id="sidebar-agent" class="sidebar-section">
+                <button id="new-agent-task">+ New task</button>
+                <div id="agent-session-list" class="conversation-list"></div>
+            </div>
+
+            <div class="documents-panel">
+                <div class="documents-header">
+                    <span>Documents</span>
+                    <label class="rag-toggle">
+                        <input type="checkbox" id="use-rag">
+                        use
+                    </label>
+                </div>
+                <div class="document-bulk-actions">
+                    <button type="button" id="select-all-docs" class="link-button">Select all</button>
+                    <button type="button" id="deselect-all-docs" class="link-button">Deselect all</button>
+                </div>
+                <div id="document-list" class="document-list"></div>
+                <button id="reindex" class="secondary">Reindex</button>
+            </div>
+
+            <div class="backup-panel">
+                <button id="backup-button" class="secondary">Backup project</button>
+                <p id="backup-status" class="backup-status"></p>
+            </div>
+        </aside>
+
+        <main>
+            <h1>Local LLM</h1>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="chat">Chat</button>
+                <button class="tab" data-tab="agent">Code</button>
+                <button class="tab" data-tab="debug">Debug LLM</button>
+            </div>
+
+            <section id="panel-chat" class="panel active">
+                <label for="model">Model</label>
+                <select id="model"></select>
+
+                <details class="settings">
+                    <summary>Advanced settings</summary>
+                    <label for="chat-system-prompt">System prompt</label>
+                    <textarea id="chat-system-prompt" rows="2" placeholder="E.g. Answer briefly and to the point."></textarea>
+                    <div class="settings-row">
+                        <div>
+                            <label for="chat-temperature">Temperature</label>
+                            <input type="number" id="chat-temperature" step="0.1" min="0" max="2" placeholder="default">
+                        </div>
+                        <div>
+                            <label for="chat-seed">Seed</label>
+                            <input type="number" id="chat-seed" step="1" placeholder="random">
+                        </div>
+                    </div>
+                </details>
+
+                <div id="chat" class="chat"></div>
+
+                <label for="prompt">Prompt</label>
+                <textarea id="prompt" rows="4" placeholder="Type your prompt here..."></textarea>
+
+                <button id="send">Send</button>
+            </section>
+
+            <section id="panel-agent" class="panel">
+                <p class="agent-hint">
+                    The agent (<code>pi</code> + <code>qwen3:4b</code>) can create and edit files and run
+                    commands in the folder you set below. It's slow on this machine — a single task can
+                    take several minutes.
+                </p>
+
+                <label for="agent-workspace">Project folder</label>
+                <input type="text" id="agent-workspace" placeholder="/Users/you/Code/my-project">
+
+                <details class="settings">
+                    <summary>Advanced settings</summary>
+                    <label for="agent-system-prompt">System prompt (appended to the default one)</label>
+                    <textarea id="agent-system-prompt" rows="2" placeholder="E.g. Write comments in English."></textarea>
+                    <p class="settings-note">
+                        No temperature or seed here — the <code>pi</code> agent doesn't support them yet.
+                    </p>
+                </details>
+
+                <div id="agent-log" class="agent-log"></div>
+
+                <label for="agent-prompt">Task for the agent</label>
+                <textarea id="agent-prompt" rows="4" placeholder="E.g. create a script fib.py that prints..."></textarea>
+
+                <button id="agent-run">Run</button>
+            </section>
+
+            <section id="panel-debug" class="panel">
+                <div id="debug-setup">
+                    <div class="debug-hint-row">
+                        <p class="agent-hint">
+                            Real step-by-step view of what the model computes for the next token - run through
+                            MLX instead of Ollama, because Ollama never exposes these intermediate numbers.
+                            Nothing shown here is invented: real tokens, real embedding numbers, real activations,
+                            real formulas, real probabilities. Note: the model's <em>weights</em> never change during
+                            this - only the <em>activations</em> (the numbers flowing through the network for this
+                            input) do.
+                        </p>
+                    </div>
+
+                    <label for="debug-model">Model (only already-downloaded MLX models shown)</label>
+                    <select id="debug-model"></select>
+
+                    <details class="settings">
+                        <summary>Advanced settings</summary>
+                        <label for="debug-system-prompt">System prompt</label>
+                        <textarea id="debug-system-prompt" rows="2" placeholder="E.g. Answer briefly and to the point."></textarea>
+                        <div class="settings-row">
+                            <div>
+                                <label for="debug-temperature">Temperature</label>
+                                <input type="number" id="debug-temperature" step="0.1" min="0" max="2" placeholder="default">
+                            </div>
+                            <div>
+                                <label for="debug-seed">Seed</label>
+                                <input type="number" id="debug-seed" step="1" placeholder="random">
+                            </div>
+                        </div>
+                        <p class="settings-note">
+                            Debug mode always picks the single most-likely next token (greedy) - it never
+                            actually samples, so temperature/seed above are shown for reference only and
+                            won't change which token gets picked. RAG uses the "Documents" panel on the left.
+                        </p>
+                    </details>
+
+                    <label for="debug-prompt">Prompt</label>
+                    <textarea id="debug-prompt" rows="4" placeholder="Type your prompt here..."></textarea>
+
+                    <button id="debug-start">Start debugging</button>
+                </div>
+
+                <button id="debug-fullscreen-enter" class="secondary" disabled>Full screen</button>
+
+                <div id="debug-stage">
+                    <button id="debug-fullscreen-exit" class="secondary">Exit full screen</button>
+
+                    <div id="debug-steps" class="debug-steps"></div>
+
+                    <p id="debug-status" class="debug-status"></p>
+
+                    <div class="debug-controls">
+                        <button id="debug-back" class="secondary" disabled>&larr; Back</button>
+                        <button id="debug-next" disabled>Next step &rarr;</button>
+                        <button id="debug-skip-layers" class="secondary" disabled>Skip to last layer</button>
+                        <button id="debug-stop" class="secondary" disabled>Stop debugging (finish normally)</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script
+        src="{{ url_for('static', filename='app.js') }}"
+        data-default-model="{{ default_model }}"
+        data-default-agent-workspace="{{ default_agent_workspace }}"
+    ></script>
+</body>
+</html>

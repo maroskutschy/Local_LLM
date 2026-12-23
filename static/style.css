@@ -1,0 +1,889 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #1e1e1e;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+    margin: 0;
+}
+
+.layout {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    gap: 1.5rem;
+}
+
+body.debug-wide .layout {
+    max-width: 1600px;
+}
+
+body.debug-wide main {
+    max-width: none;
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sidebar-section {
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sidebar-section.active {
+    display: flex;
+}
+
+.conversation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow-y: auto;
+    max-height: calc(100vh - 8rem);
+}
+
+.conversation-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #c0c0c0;
+}
+
+.conversation-item:hover {
+    background: #2a2a2a;
+}
+
+.conversation-item.active {
+    background: #333;
+    color: #fff;
+}
+
+.conversation-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+.conversation-delete {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1rem;
+    padding: 0 0.3rem;
+    margin: 0;
+    cursor: pointer;
+}
+
+.conversation-delete:hover {
+    color: #ff8080;
+    background: none;
+}
+
+.documents-panel {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.documents-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #a0a0a0;
+}
+
+.rag-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    margin: 0;
+    color: #a0a0a0;
+    cursor: pointer;
+}
+
+.rag-toggle input {
+    margin: 0;
+}
+
+.document-bulk-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.link-button {
+    margin: 0;
+    background: none;
+    border: none;
+    padding: 0;
+    color: #7fb3e0;
+    font-size: 0.75rem;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.link-button:hover {
+    background: none;
+    text-decoration: underline;
+}
+
+.document-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.document-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: #c0c0c0;
+    padding: 0.2rem 0;
+}
+
+.document-item.unsupported {
+    color: #777;
+}
+
+.document-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.document-status {
+    flex-shrink: 0;
+    color: #888;
+    font-size: 0.72rem;
+}
+
+.document-empty {
+    font-size: 0.78rem;
+    color: #777;
+}
+
+#reindex {
+    margin-top: 0;
+    width: 100%;
+    font-size: 0.8rem;
+    padding: 0.4rem;
+}
+
+.backup-panel {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #333;
+}
+
+#backup-button {
+    margin-top: 0;
+    width: 100%;
+    font-size: 0.8rem;
+    padding: 0.4rem;
+}
+
+.backup-status {
+    font-size: 0.72rem;
+    color: #888;
+    margin: 0.4rem 0 0;
+    word-break: break-word;
+}
+
+main {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+}
+
+.tab {
+    margin: 0;
+    background: transparent;
+    border: 1px solid #444;
+    color: #a0a0a0;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.9rem;
+}
+
+.tab.active {
+    background: #2a2a2a;
+    color: #fff;
+    border-color: #3b6ea5;
+}
+
+.panel {
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.panel.active {
+    display: flex;
+}
+
+.settings {
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 0.5rem 0.7rem;
+}
+
+.settings summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #a0a0a0;
+}
+
+.settings label {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.settings textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 0.85rem;
+    padding: 0.4rem;
+}
+
+.settings-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.settings-row > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-row input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.settings-note {
+    font-size: 0.75rem;
+    color: #777;
+    margin: 0.5rem 0 0;
+}
+
+.agent-hint {
+    font-size: 0.8rem;
+    color: #888;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.agent-hint code {
+    color: #c0c0c0;
+}
+
+.agent-log {
+    margin-top: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+.agent-thinking {
+    align-self: flex-start;
+    font-size: 0.8rem;
+    color: #888;
+    font-style: italic;
+}
+
+.agent-thinking.pulsing::after {
+    content: "...";
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0%, 20% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+.agent-step {
+    align-self: flex-start;
+    max-width: 90%;
+    font-size: 0.82rem;
+    border-radius: 8px;
+    padding: 0.5rem 0.7rem;
+    background: #26303a;
+    border: 1px solid #38495a;
+    color: #c7d6e3;
+    white-space: pre-wrap;
+}
+
+.agent-step .tool-name {
+    font-weight: 600;
+    color: #7fb3e0;
+}
+
+.agent-step.result {
+    background: #222;
+    border: 1px solid #3a3a3a;
+    color: #a8a8a8;
+}
+
+.agent-step.result.error {
+    background: #3a2020;
+    border: 1px solid #803030;
+    color: #ff8080;
+}
+
+#agent-run {
+    margin-top: 0;
+    width: 100%;
+}
+
+h1 {
+    margin: 0 0 0.5rem 0;
+}
+
+label {
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    margin-top: 0.75rem;
+}
+
+select, textarea, button, input[type="text"], input[type="number"] {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #2a2a2a;
+    color: #e0e0e0;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    margin-top: 1rem;
+    background: #3b6ea5;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #4a82c2;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+#new-conversation,
+#new-agent-task {
+    margin-top: 0;
+    width: 100%;
+}
+
+.chat {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-height: 50vh;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+.bubble {
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    white-space: pre-wrap;
+    max-width: 85%;
+    line-height: 1.4;
+}
+
+.bubble.user {
+    align-self: flex-end;
+    background: #3b6ea5;
+    color: #fff;
+}
+
+.bubble.assistant {
+    align-self: flex-start;
+    background: #2a2a2a;
+    border: 1px solid #444;
+}
+
+.bubble.error {
+    align-self: flex-start;
+    background: #3a2020;
+    border: 1px solid #803030;
+    color: #ff8080;
+}
+
+.sources {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: -0.3rem;
+    max-width: 85%;
+}
+
+.debug-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+.debug-step {
+    background: #26303a;
+    border: 1px solid #38495a;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.82rem;
+    color: #c7d6e3;
+}
+
+.debug-step h3 {
+    margin: 0 0 0.4rem 0;
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+.debug-step h4 {
+    margin: 0.7rem 0 0.4rem 0;
+    font-size: 0.82rem;
+    color: #7fb3e0;
+}
+
+.debug-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 0.4rem;
+}
+
+.debug-table {
+    border-collapse: collapse;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.debug-table th,
+.debug-table td {
+    text-align: left;
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid #38495a;
+}
+
+.debug-table th {
+    color: #7fb3e0;
+    font-weight: 600;
+}
+
+/* Freeze the header row and the first two columns ("token", "id") so they
+   stay visible while scrolling through the many "value N" columns or the
+   many token rows - same idea as Excel's "freeze panes". Fixed widths on
+   the frozen columns keep the second column's left offset predictable. */
+.debug-table th:nth-child(1),
+.debug-table td:nth-child(1) {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #26303a;
+    min-width: 5.5rem;
+    max-width: 5.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.debug-table th:nth-child(2),
+.debug-table td:nth-child(2) {
+    position: sticky;
+    left: 5.5rem;
+    z-index: 2;
+    background: #26303a;
+    min-width: 4rem;
+    max-width: 4rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.debug-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #1c242c;
+}
+
+.debug-table tr.debug-row-highlight td {
+    background: #5a4d12;
+    color: #ffe9a0;
+}
+
+.debug-table tr.debug-row-highlight td:nth-child(1),
+.debug-table tr.debug-row-highlight td:nth-child(2) {
+    background: #5a4d12;
+}
+
+.debug-table td.debug-cell-highlight {
+    background: #5a4d12;
+    color: #ffe9a0;
+    font-weight: 700;
+}
+
+/* Same gold "this is a real highlighted number" look as a table cell above,
+   but usable inline inside a sentence (e.g. a worked-example line that
+   quotes a few real numbers) - no table-cell-specific positioning. */
+.debug-inline-highlight {
+    background: #5a4d12;
+    color: #ffe9a0;
+    font-weight: 700;
+    padding: 0 0.3em;
+    border-radius: 3px;
+}
+
+/* Same idea as .debug-inline-highlight (gold), but orange - used when a
+   note needs a SECOND highlight color to tell its own key phrases apart
+   from the gold "real value from a table cell" highlight used elsewhere. */
+.debug-inline-highlight--orange {
+    background: #5a3412;
+    color: #ffb37a;
+    font-weight: 700;
+    padding: 0 0.3em;
+    border-radius: 3px;
+}
+
+/* Third highlight color (blue) - e.g. a section heading inside a note,
+   kept visually distinct from both the gold "real value" and orange
+   "formula" highlights used elsewhere on the same card. */
+.debug-inline-highlight--blue {
+    background: #123a5a;
+    color: #8ecbff;
+    font-weight: 700;
+    padding: 0 0.3em;
+    border-radius: 3px;
+}
+
+/* Fourth highlight color (green) - same idea as blue above, used to tie an
+   inline number in a note back to a green-highlighted table cell. */
+.debug-inline-highlight--green {
+    background: #164a28;
+    color: #8cf0a8;
+    font-weight: 700;
+    padding: 0 0.3em;
+    border-radius: 3px;
+}
+
+/* Tables with only ONE label column (e.g. a weight-vector preview, where
+   column 1 is a real value like "pos 0" - not a second label like "id") -
+   undo the frozen/label styling on column 2 so it reads like every other
+   value column instead of looking like part of the row label. Header cells
+   get the SAME background every other header cell has (#1c242c, set by
+   ".debug-table thead th" below) rather than "transparent", which would
+   fall through to the card's own background (#26303a) and look like yet a
+   THIRD color. The highlighted-cell variant is kept separate and must NOT
+   set background/color itself - ".debug-cell-highlight" ties with this
+   selector on specificity, and whichever is declared later in the file
+   wins, so if this rule set background here it would silently cancel the
+   highlight's gold box. */
+.debug-table--single-label th:nth-child(2) {
+    position: static;
+    left: auto;
+    z-index: auto;
+    background: #1c242c;
+    min-width: 0;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.debug-table--single-label td:nth-child(2):not(.debug-cell-highlight) {
+    position: static;
+    left: auto;
+    z-index: auto;
+    background: transparent;
+    min-width: 0;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+/* Pink highlight variant for table cells - used when a note needs to point
+   at specific cells with a DIFFERENT color than the default gold
+   ".debug-cell-highlight", e.g. to tell two separate highlighted numbers
+   apart in the same table. */
+.debug-table td.debug-cell-highlight--pink {
+    background: #5a1245;
+    color: #ff9ad6;
+    font-weight: 700;
+}
+
+/* Orange highlight variant for table cells - used for MLP-related cells, to
+   keep them visually distinct from attention-related cells (pink above). */
+.debug-table td.debug-cell-highlight--orange {
+    background: #5a3412;
+    color: #ffb37a;
+    font-weight: 700;
+}
+
+/* Light-green highlight variant for table cells - used to tie the SAME
+   real number (e.g. "gate"/"up") together across two different tables. */
+.debug-table td.debug-cell-highlight--green {
+    background: #164a28;
+    color: #8cf0a8;
+    font-weight: 700;
+}
+
+/* Blue highlight variant for table cells - same idea as pink/orange/green
+   above, used to tie the SAME real number together across two tables. */
+.debug-table td.debug-cell-highlight--blue {
+    background: #123a5a;
+    color: #8ecbff;
+    font-weight: 700;
+}
+
+/* Red highlight variant for table cells - same idea as pink/orange/green/
+   blue above, used to tie the SAME real number together across tables. */
+.debug-table td.debug-cell-highlight--red {
+    background: #5a1414;
+    color: #ff9a9a;
+    font-weight: 700;
+}
+
+.debug-table--single-label td:nth-child(2).debug-cell-highlight {
+    position: static;
+    left: auto;
+    z-index: auto;
+    min-width: 0;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+#debug-setup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.debug-hint-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.debug-hint-row .agent-hint {
+    flex: 1;
+}
+
+#debug-fullscreen-enter {
+    margin: 0 0 0.75rem 0;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#debug-fullscreen-exit {
+    display: none;
+    align-self: flex-end;
+    margin: 0 0 0.75rem 0;
+}
+
+body.debug-fullscreen {
+    overflow: hidden;
+}
+
+body.debug-fullscreen .layout > .sidebar,
+body.debug-fullscreen main > h1,
+body.debug-fullscreen main > .tabs,
+body.debug-fullscreen .debug-hint-row,
+body.debug-fullscreen #debug-fullscreen-enter {
+    display: none !important;
+}
+
+body.debug-fullscreen .layout,
+body.debug-fullscreen main {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+body.debug-fullscreen #debug-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #1e1e1e;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 4rem;
+    box-sizing: border-box;
+}
+
+body.debug-fullscreen #debug-fullscreen-exit {
+    display: inline-block;
+}
+
+body.debug-fullscreen .debug-steps {
+    flex: 1;
+    max-height: none;
+    font-size: 1.4rem;
+    display: flex;
+    flex-direction: column;
+}
+
+body.debug-fullscreen .debug-step {
+    font-size: 1.4rem;
+    padding: 1.4rem 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+body.debug-fullscreen .debug-step h3 {
+    font-size: 1.9rem;
+}
+
+body.debug-fullscreen .debug-step h4 {
+    font-size: 1.4rem;
+}
+
+body.debug-fullscreen .debug-table-wrapper {
+    max-height: 46vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+body.debug-fullscreen .debug-table {
+    font-size: 1.3rem;
+    width: 100%;
+}
+
+body.debug-fullscreen .debug-table th,
+body.debug-fullscreen .debug-table td {
+    padding: 0.6rem 1rem;
+}
+
+body.debug-fullscreen .debug-table th:nth-child(1),
+body.debug-fullscreen .debug-table td:nth-child(1) {
+    min-width: 9rem;
+    max-width: 9rem;
+}
+
+body.debug-fullscreen .debug-table th:nth-child(2),
+body.debug-fullscreen .debug-table td:nth-child(2) {
+    left: 9rem;
+    min-width: 6rem;
+    max-width: 6rem;
+}
+
+body.debug-fullscreen .debug-table--single-label th:nth-child(2),
+body.debug-fullscreen .debug-table--single-label td:nth-child(2) {
+    left: auto;
+    min-width: 0;
+    max-width: none;
+}
+
+body.debug-fullscreen .debug-formula,
+body.debug-fullscreen .debug-explanation,
+body.debug-fullscreen .debug-meta,
+body.debug-fullscreen .debug-token {
+    font-size: 1.25rem;
+}
+
+body.debug-fullscreen .debug-controls button {
+    font-size: 1.2rem;
+    padding: 0.9rem;
+}
+
+.debug-meta {
+    margin: 0.2rem 0;
+    font-size: 0.78rem;
+    color: #a8c0d0;
+}
+
+.debug-formula {
+    background: #1e2730;
+    border: 1px solid #38495a;
+    border-radius: 6px;
+    padding: 0.5rem;
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+    color: #9fd3a0;
+    margin: 0.4rem 0;
+}
+
+.debug-token {
+    margin: 0.3rem 0;
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+.debug-explanation {
+    margin: 0.4rem 0 0;
+    font-size: 0.8rem;
+    color: #9aa8b4;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.debug-status {
+    font-size: 0.8rem;
+    color: #888;
+    min-height: 1.2em;
+    margin: 0;
+}
+
+.debug-controls {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.debug-controls button {
+    margin-top: 0;
+    flex: 1;
+    min-width: 140px;
+}
